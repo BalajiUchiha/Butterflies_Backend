@@ -14,6 +14,9 @@ const envSchema = z.object({
   CLOUDFLARE_R2_SECRET_ACCESS_KEY: z.string().optional(),
   R2_BUCKET: z.string().default("butterflies-media"),
   R2_CDN_URL: z.string().default("https://media.butterfliestailoring.com"),
+  // Razorpay Gateway Keys
+  RAZORPAY_KEY_ID: z.string().optional(),
+  RAZORPAY_KEY_SECRET: z.string().optional(),
   // n8n webhook engine for WhatsApp broadcast dispatch
   N8N_WEBHOOK_URL: z.string().default("https://n8n.butterfliestailoring.com/webhook"),
   N8N_WEBHOOK_SECRET: z.string().default("dev-secret"),

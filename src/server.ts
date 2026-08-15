@@ -8,6 +8,7 @@ import { ordersRouter } from "./routes/orders.routes.js";
 import { marketingRouter } from "./routes/marketing.routes.js";
 import { customerRouter } from "./routes/customer.routes.js";
 import { dashboardRouter } from "./routes/dashboard.routes.js";
+import { paymentsRouter } from "./routes/payments.routes.js";
 import { env } from "./config/env.js";
 
 const app = express();
@@ -44,6 +45,7 @@ app.use("/api/v1", ordersRouter);       // Orders (customer + admin)
 app.use("/api/v1", marketingRouter);    // WhatsApp campaigns (admin)
 app.use("/api/v1", customerRouter);     // Customer profile + addresses + reviews
 app.use("/api/v1", dashboardRouter);    // Admin dashboard + profile
+app.use("/api/v1", paymentsRouter);     // Razorpay payments
 
 // ── 404 Catch-All (must come after all routes, before error handler) ──
 app.use((_req, res, next) => {

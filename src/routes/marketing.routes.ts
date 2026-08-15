@@ -4,7 +4,7 @@ import { requireAuth, requireAdmin } from "../middlewares/auth.middleware.js";
 
 export const marketingRouter = Router();
 
-// NOTE: requireAuth & requireAdmin applied per-route to avoid intercepting 404s
+const p = (v: string | string[]): string => (Array.isArray(v) ? v[0] : v);
 
 // Campaigns list (with stats)
 marketingRouter.get("/admin/marketing/broadcasts", requireAuth, requireAdmin, async (_req, res, next) => {
@@ -17,7 +17,7 @@ marketingRouter.get("/admin/marketing/broadcasts", requireAuth, requireAdmin, as
 // Campaign analytics (funnel + district breakdown)
 marketingRouter.get("/admin/marketing/broadcasts/:id/analytics", requireAuth, requireAdmin, async (req, res, next) => {
   try {
-    const data = await MarketingService.getCampaignById(req.params.id);
+    const data = await MarketingService.getCampaignById(p(req.params.id));
     if (!data) {
       res.status(404).json({ success: false, message: "Campaign not found" });
       return;
